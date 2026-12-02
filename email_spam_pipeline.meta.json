@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "selected_model": "Multinomial Naive Bayes",
+  "calibration_method": null,
+  "calibrated": false,
+  "spam_threshold": 0.11654187659201821,
+  "trained_utc": "2026-12-02T11:30:37.111176+00:00",
+  "n_features": 48019,
+  "tfidf_overrides": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 3
+  },
+  "classifier_overrides": {
+    "alpha": 0.1
+  },
+  "final_fit_rows": 2510,
+  "random_state": 42
+}

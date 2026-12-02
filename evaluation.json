@@ -1,0 +1,1493 @@
+{
+  "generated_utc": "2026-12-02T11:30:37.111176+00:00",
+  "model_version": "2.0.0",
+  "dataset": {
+    "name": "Apache SpamAssassin Public Mail Corpus",
+    "source": "https://spamassassin.apache.org/old/publiccorpus/readme.html",
+    "archives": [
+      "20030228_easy_ham.tar.bz2",
+      "20030228_spam.tar.bz2"
+    ],
+    "raw_rows_parsed": 3000,
+    "missing_label_rows": 0,
+    "empty_text_rows": 0,
+    "duplicate_text_rows_removed": 47,
+    "conflicting_label_texts_removed": 0,
+    "clean_rows": 2953,
+    "class_counts_before_cleaning": {
+      "ham": 2500,
+      "spam": 500
+    },
+    "class_counts_after_cleaning": {
+      "ham": 2472,
+      "spam": 481
+    }
+  },
+  "split": {
+    "random_state": 42,
+    "train_rows": 2067,
+    "validation_rows": 443,
+    "test_rows": 443,
+    "final_fit_rows": 2510,
+    "strategy": "stratified 70/15/15 train/validation/test",
+    "duplicates_removed_before_split": true
+  },
+  "selection": {
+    "selected_model": "Multinomial Naive Bayes",
+    "metric": "validation spam F1",
+    "tie_breakers": [
+      "lower ham false-positive rate",
+      "validation spam recall",
+      "validation ham precision",
+      "validation accuracy"
+    ],
+    "test_split_used_for_selection": false,
+    "chosen_tfidf_overrides": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 3
+    },
+    "chosen_classifier_overrides": {
+      "alpha": 0.1
+    }
+  },
+  "hyperparameter_search": {
+    "space": {
+      "tfidf": [
+        {
+          "ngram_range": [
+            1,
+            1
+          ],
+          "min_df": 1
+        },
+        {
+          "ngram_range": [
+            1,
+            1
+          ],
+          "min_df": 2
+        },
+        {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 1
+        },
+        {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 2
+        },
+        {
+          "ngram_range": [
+            1,
+            2
+          ],
+          "min_df": 3
+        },
+        {
+          "ngram_range": [
+            1,
+            3
+          ],
+          "min_df": 2
+        }
+      ],
+      "classifier": {
+        "Multinomial Naive Bayes": [
+          {
+            "alpha": 0.1
+          },
+          {
+            "alpha": 0.5
+          },
+          {
+            "alpha": 1.0
+          }
+        ],
+        "Logistic Regression": [
+          {
+            "C": 0.5
+          },
+          {
+            "C": 1.0
+          },
+          {
+            "C": 3.0
+          }
+        ]
+      }
+    },
+    "results": {
+      "Multinomial Naive Bayes": [
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              1
+            ],
+            "min_df": 1
+          },
+          "classifier_overrides": {
+            "alpha": 0.1
+          },
+          "validation_metrics": {
+            "accuracy": 0.9751693002257337,
+            "macro_f1": 0.9513424996754836,
+            "spam_precision": 1.0,
+            "spam_recall": 0.8472222222222222,
+            "spam_f1": 0.9172932330827067,
+            "ham_precision": 0.9712041884816754,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.1527777777777778
+          },
+          "selection_key": [
+            0.9172932330827067,
+            -0.0,
+            0.8472222222222222,
+            0.9712041884816754,
+            0.9751693002257337
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              1
+            ],
+            "min_df": 1
+          },
+          "classifier_overrides": {
+            "alpha": 0.5
+          },
+          "validation_metrics": {
+            "accuracy": 0.90744920993228,
+            "macro_f1": 0.774789520018847,
+            "spam_precision": 1.0,
+            "spam_recall": 0.4305555555555556,
+            "spam_f1": 0.6019417475728155,
+            "ham_precision": 0.9004854368932039,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.5694444444444444
+          },
+          "selection_key": [
+            0.6019417475728155,
+            -0.0,
+            0.4305555555555556,
+            0.9004854368932039,
+            0.90744920993228
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              1
+            ],
+            "min_df": 1
+          },
+          "classifier_overrides": {
+            "alpha": 1.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.8555304740406321,
+            "macro_f1": 0.5602977667493797,
+            "spam_precision": 1.0,
+            "spam_recall": 0.1111111111111111,
+            "spam_f1": 0.2,
+            "ham_precision": 0.8528735632183908,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.8888888888888888
+          },
+          "selection_key": [
+            0.2,
+            -0.0,
+            0.1111111111111111,
+            0.8528735632183908,
+            0.8555304740406321
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              1
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "alpha": 0.1
+          },
+          "validation_metrics": {
+            "accuracy": 0.9796839729119639,
+            "macro_f1": 0.9606746560142032,
+            "spam_precision": 1.0,
+            "spam_recall": 0.875,
+            "spam_f1": 0.9333333333333333,
+            "ham_precision": 0.9763157894736842,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.125
+          },
+          "selection_key": [
+            0.9333333333333333,
+            -0.0,
+            0.875,
+            0.9763157894736842,
+            0.9796839729119639
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              1
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "alpha": 0.5
+          },
+          "validation_metrics": {
+            "accuracy": 0.9435665914221218,
+            "macro_f1": 0.8786607211333033,
+            "spam_precision": 1.0,
+            "spam_recall": 0.6527777777777778,
+            "spam_f1": 0.7899159663865546,
+            "ham_precision": 0.9368686868686869,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.3472222222222222
+          },
+          "selection_key": [
+            0.7899159663865546,
+            -0.0,
+            0.6527777777777778,
+            0.9368686868686869,
+            0.9435665914221218
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              1
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "alpha": 1.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.8939051918735892,
+            "macro_f1": 0.7279474213737864,
+            "spam_precision": 1.0,
+            "spam_recall": 0.3472222222222222,
+            "spam_f1": 0.5154639175257731,
+            "ham_precision": 0.8875598086124402,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.6527777777777778
+          },
+          "selection_key": [
+            0.5154639175257731,
+            -0.0,
+            0.3472222222222222,
+            0.8875598086124402,
+            0.8939051918735892
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 1
+          },
+          "classifier_overrides": {
+            "alpha": 0.1
+          },
+          "validation_metrics": {
+            "accuracy": 0.9683972911963883,
+            "macro_f1": 0.9368945868945869,
+            "spam_precision": 1.0,
+            "spam_recall": 0.8055555555555556,
+            "spam_f1": 0.8923076923076924,
+            "ham_precision": 0.9636363636363636,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.19444444444444445
+          },
+          "selection_key": [
+            0.8923076923076924,
+            -0.0,
+            0.8055555555555556,
+            0.9636363636363636,
+            0.9683972911963883
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 1
+          },
+          "classifier_overrides": {
+            "alpha": 0.5
+          },
+          "validation_metrics": {
+            "accuracy": 0.90744920993228,
+            "macro_f1": 0.774789520018847,
+            "spam_precision": 1.0,
+            "spam_recall": 0.4305555555555556,
+            "spam_f1": 0.6019417475728155,
+            "ham_precision": 0.9004854368932039,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.5694444444444444
+          },
+          "selection_key": [
+            0.6019417475728155,
+            -0.0,
+            0.4305555555555556,
+            0.9004854368932039,
+            0.90744920993228
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 1
+          },
+          "classifier_overrides": {
+            "alpha": 1.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.8690744920993227,
+            "macro_f1": 0.6265406976744186,
+            "spam_precision": 1.0,
+            "spam_recall": 0.19444444444444445,
+            "spam_f1": 0.32558139534883723,
+            "ham_precision": 0.8648018648018648,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.8055555555555556
+          },
+          "selection_key": [
+            0.32558139534883723,
+            -0.0,
+            0.19444444444444445,
+            0.8648018648018648,
+            0.8690744920993227
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "alpha": 0.1
+          },
+          "validation_metrics": {
+            "accuracy": 0.9774266365688488,
+            "macro_f1": 0.9560376309939663,
+            "spam_precision": 1.0,
+            "spam_recall": 0.8611111111111112,
+            "spam_f1": 0.9253731343283582,
+            "ham_precision": 0.973753280839895,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.1388888888888889
+          },
+          "selection_key": [
+            0.9253731343283582,
+            -0.0,
+            0.8611111111111112,
+            0.973753280839895,
+            0.9774266365688488
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "alpha": 0.5
+          },
+          "validation_metrics": {
+            "accuracy": 0.9255079006772009,
+            "macro_f1": 0.8300610287707062,
+            "spam_precision": 1.0,
+            "spam_recall": 0.5416666666666666,
+            "spam_f1": 0.7027027027027027,
+            "ham_precision": 0.9183168316831684,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.4583333333333333
+          },
+          "selection_key": [
+            0.7027027027027027,
+            -0.0,
+            0.5416666666666666,
+            0.9183168316831684,
+            0.9255079006772009
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "alpha": 1.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.8961625282167043,
+            "macro_f1": 0.7361183051900964,
+            "spam_precision": 1.0,
+            "spam_recall": 0.3611111111111111,
+            "spam_f1": 0.5306122448979592,
+            "ham_precision": 0.8896882494004796,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.6388888888888888
+          },
+          "selection_key": [
+            0.5306122448979592,
+            -0.0,
+            0.3611111111111111,
+            0.8896882494004796,
+            0.8961625282167043
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 3
+          },
+          "classifier_overrides": {
+            "alpha": 0.1
+          },
+          "validation_metrics": {
+            "accuracy": 0.9841986455981941,
+            "macro_f1": 0.9697796575482638,
+            "spam_precision": 1.0,
+            "spam_recall": 0.9027777777777778,
+            "spam_f1": 0.948905109489051,
+            "ham_precision": 0.9814814814814815,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.09722222222222222
+          },
+          "selection_key": [
+            0.948905109489051,
+            -0.0,
+            0.9027777777777778,
+            0.9814814814814815,
+            0.9841986455981941
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 3
+          },
+          "classifier_overrides": {
+            "alpha": 0.5
+          },
+          "validation_metrics": {
+            "accuracy": 0.9503386004514672,
+            "macro_f1": 0.8954381598146082,
+            "spam_precision": 1.0,
+            "spam_recall": 0.6944444444444444,
+            "spam_f1": 0.819672131147541,
+            "ham_precision": 0.9440203562340967,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.3055555555555556
+          },
+          "selection_key": [
+            0.819672131147541,
+            -0.0,
+            0.6944444444444444,
+            0.9440203562340967,
+            0.9503386004514672
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 3
+          },
+          "classifier_overrides": {
+            "alpha": 1.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.9119638826185101,
+            "macro_f1": 0.7893177245289922,
+            "spam_precision": 1.0,
+            "spam_recall": 0.4583333333333333,
+            "spam_f1": 0.6285714285714286,
+            "ham_precision": 0.9048780487804878,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.5416666666666666
+          },
+          "selection_key": [
+            0.6285714285714286,
+            -0.0,
+            0.4583333333333333,
+            0.9048780487804878,
+            0.9119638826185101
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              3
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "alpha": 0.1
+          },
+          "validation_metrics": {
+            "accuracy": 0.9751693002257337,
+            "macro_f1": 0.9513424996754836,
+            "spam_precision": 1.0,
+            "spam_recall": 0.8472222222222222,
+            "spam_f1": 0.9172932330827067,
+            "ham_precision": 0.9712041884816754,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.1527777777777778
+          },
+          "selection_key": [
+            0.9172932330827067,
+            -0.0,
+            0.8472222222222222,
+            0.9712041884816754,
+            0.9751693002257337
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              3
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "alpha": 0.5
+          },
+          "validation_metrics": {
+            "accuracy": 0.9255079006772009,
+            "macro_f1": 0.8300610287707062,
+            "spam_precision": 1.0,
+            "spam_recall": 0.5416666666666666,
+            "spam_f1": 0.7027027027027027,
+            "ham_precision": 0.9183168316831684,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.4583333333333333
+          },
+          "selection_key": [
+            0.7027027027027027,
+            -0.0,
+            0.5416666666666666,
+            0.9183168316831684,
+            0.9255079006772009
+          ]
+        },
+        {
+          "model": "Multinomial Naive Bayes",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              3
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "alpha": 1.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.8961625282167043,
+            "macro_f1": 0.7361183051900964,
+            "spam_precision": 1.0,
+            "spam_recall": 0.3611111111111111,
+            "spam_f1": 0.5306122448979592,
+            "ham_precision": 0.8896882494004796,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.6388888888888888
+          },
+          "selection_key": [
+            0.5306122448979592,
+            -0.0,
+            0.3611111111111111,
+            0.8896882494004796,
+            0.8961625282167043
+          ]
+        }
+      ],
+      "Logistic Regression": [
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              1
+            ],
+            "min_df": 1
+          },
+          "classifier_overrides": {
+            "C": 0.5
+          },
+          "validation_metrics": {
+            "accuracy": 0.9322799097065463,
+            "macro_f1": 0.8489910008181074,
+            "spam_precision": 1.0,
+            "spam_recall": 0.5833333333333334,
+            "spam_f1": 0.7368421052631579,
+            "ham_precision": 0.9251870324189526,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.4166666666666667
+          },
+          "selection_key": [
+            0.7368421052631579,
+            -0.0,
+            0.5833333333333334,
+            0.9251870324189526,
+            0.9322799097065463
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              1
+            ],
+            "min_df": 1
+          },
+          "classifier_overrides": {
+            "C": 1.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.9661399548532731,
+            "macro_f1": 0.93195293539369,
+            "spam_precision": 1.0,
+            "spam_recall": 0.7916666666666666,
+            "spam_f1": 0.8837209302325582,
+            "ham_precision": 0.961139896373057,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.20833333333333334
+          },
+          "selection_key": [
+            0.8837209302325582,
+            -0.0,
+            0.7916666666666666,
+            0.961139896373057,
+            0.9661399548532731
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              1
+            ],
+            "min_df": 1
+          },
+          "classifier_overrides": {
+            "C": 3.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.9774266365688488,
+            "macro_f1": 0.9560376309939663,
+            "spam_precision": 1.0,
+            "spam_recall": 0.8611111111111112,
+            "spam_f1": 0.9253731343283582,
+            "ham_precision": 0.973753280839895,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.1388888888888889
+          },
+          "selection_key": [
+            0.9253731343283582,
+            -0.0,
+            0.8611111111111112,
+            0.973753280839895,
+            0.9774266365688488
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              1
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "C": 0.5
+          },
+          "validation_metrics": {
+            "accuracy": 0.9413092550790068,
+            "macro_f1": 0.872903425141243,
+            "spam_precision": 1.0,
+            "spam_recall": 0.6388888888888888,
+            "spam_f1": 0.7796610169491526,
+            "ham_precision": 0.9345088161209067,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.3611111111111111
+          },
+          "selection_key": [
+            0.7796610169491526,
+            -0.0,
+            0.6388888888888888,
+            0.9345088161209067,
+            0.9413092550790068
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              1
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "C": 1.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.9616252821670429,
+            "macro_f1": 0.9218719201601776,
+            "spam_precision": 1.0,
+            "spam_recall": 0.7638888888888888,
+            "spam_f1": 0.8661417322834646,
+            "ham_precision": 0.9561855670103093,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.2361111111111111
+          },
+          "selection_key": [
+            0.8661417322834646,
+            -0.0,
+            0.7638888888888888,
+            0.9561855670103093,
+            0.9616252821670429
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              1
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "C": 3.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.981941309255079,
+            "macro_f1": 0.9652549019607843,
+            "spam_precision": 1.0,
+            "spam_recall": 0.8888888888888888,
+            "spam_f1": 0.9411764705882353,
+            "ham_precision": 0.978891820580475,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.1111111111111111
+          },
+          "selection_key": [
+            0.9411764705882353,
+            -0.0,
+            0.8888888888888888,
+            0.978891820580475,
+            0.981941309255079
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 1
+          },
+          "classifier_overrides": {
+            "C": 0.5
+          },
+          "validation_metrics": {
+            "accuracy": 0.8961625282167043,
+            "macro_f1": 0.7361183051900964,
+            "spam_precision": 1.0,
+            "spam_recall": 0.3611111111111111,
+            "spam_f1": 0.5306122448979592,
+            "ham_precision": 0.8896882494004796,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.6388888888888888
+          },
+          "selection_key": [
+            0.5306122448979592,
+            -0.0,
+            0.3611111111111111,
+            0.8896882494004796,
+            0.8961625282167043
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 1
+          },
+          "classifier_overrides": {
+            "C": 1.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.9503386004514672,
+            "macro_f1": 0.8954381598146082,
+            "spam_precision": 1.0,
+            "spam_recall": 0.6944444444444444,
+            "spam_f1": 0.819672131147541,
+            "ham_precision": 0.9440203562340967,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.3055555555555556
+          },
+          "selection_key": [
+            0.819672131147541,
+            -0.0,
+            0.6944444444444444,
+            0.9440203562340967,
+            0.9503386004514672
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 1
+          },
+          "classifier_overrides": {
+            "C": 3.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.9774266365688488,
+            "macro_f1": 0.9560376309939663,
+            "spam_precision": 1.0,
+            "spam_recall": 0.8611111111111112,
+            "spam_f1": 0.9253731343283582,
+            "ham_precision": 0.973753280839895,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.1388888888888889
+          },
+          "selection_key": [
+            0.9253731343283582,
+            -0.0,
+            0.8611111111111112,
+            0.973753280839895,
+            0.9774266365688488
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "C": 0.5
+          },
+          "validation_metrics": {
+            "accuracy": 0.9164785553047404,
+            "macro_f1": 0.8033544083596271,
+            "spam_precision": 1.0,
+            "spam_recall": 0.4861111111111111,
+            "spam_f1": 0.6542056074766355,
+            "ham_precision": 0.9093137254901961,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.5138888888888888
+          },
+          "selection_key": [
+            0.6542056074766355,
+            -0.0,
+            0.4861111111111111,
+            0.9093137254901961,
+            0.9164785553047404
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "C": 1.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.9616252821670429,
+            "macro_f1": 0.9218719201601776,
+            "spam_precision": 1.0,
+            "spam_recall": 0.7638888888888888,
+            "spam_f1": 0.8661417322834646,
+            "ham_precision": 0.9561855670103093,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.2361111111111111
+          },
+          "selection_key": [
+            0.8661417322834646,
+            -0.0,
+            0.7638888888888888,
+            0.9561855670103093,
+            0.9616252821670429
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "C": 3.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.9796839729119639,
+            "macro_f1": 0.9606746560142032,
+            "spam_precision": 1.0,
+            "spam_recall": 0.875,
+            "spam_f1": 0.9333333333333333,
+            "ham_precision": 0.9763157894736842,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.125
+          },
+          "selection_key": [
+            0.9333333333333333,
+            -0.0,
+            0.875,
+            0.9763157894736842,
+            0.9796839729119639
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 3
+          },
+          "classifier_overrides": {
+            "C": 0.5
+          },
+          "validation_metrics": {
+            "accuracy": 0.9232505643340858,
+            "macro_f1": 0.8235473289597002,
+            "spam_precision": 1.0,
+            "spam_recall": 0.5277777777777778,
+            "spam_f1": 0.6909090909090909,
+            "ham_precision": 0.9160493827160494,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.4722222222222222
+          },
+          "selection_key": [
+            0.6909090909090909,
+            -0.0,
+            0.5277777777777778,
+            0.9160493827160494,
+            0.9232505643340858
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 3
+          },
+          "classifier_overrides": {
+            "C": 1.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.9616252821670429,
+            "macro_f1": 0.9218719201601776,
+            "spam_precision": 1.0,
+            "spam_recall": 0.7638888888888888,
+            "spam_f1": 0.8661417322834646,
+            "ham_precision": 0.9561855670103093,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.2361111111111111
+          },
+          "selection_key": [
+            0.8661417322834646,
+            -0.0,
+            0.7638888888888888,
+            0.9561855670103093,
+            0.9616252821670429
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              2
+            ],
+            "min_df": 3
+          },
+          "classifier_overrides": {
+            "C": 3.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.9774266365688488,
+            "macro_f1": 0.9560376309939663,
+            "spam_precision": 1.0,
+            "spam_recall": 0.8611111111111112,
+            "spam_f1": 0.9253731343283582,
+            "ham_precision": 0.973753280839895,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.1388888888888889
+          },
+          "selection_key": [
+            0.9253731343283582,
+            -0.0,
+            0.8611111111111112,
+            0.973753280839895,
+            0.9774266365688488
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              3
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "C": 0.5
+          },
+          "validation_metrics": {
+            "accuracy": 0.8893905191873589,
+            "macro_f1": 0.7111318118304611,
+            "spam_precision": 1.0,
+            "spam_recall": 0.3194444444444444,
+            "spam_f1": 0.4842105263157895,
+            "ham_precision": 0.8833333333333333,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.6805555555555556
+          },
+          "selection_key": [
+            0.4842105263157895,
+            -0.0,
+            0.3194444444444444,
+            0.8833333333333333,
+            0.8893905191873589
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              3
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "C": 1.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.9525959367945824,
+            "macro_f1": 0.9008726784515552,
+            "spam_precision": 1.0,
+            "spam_recall": 0.7083333333333334,
+            "spam_f1": 0.8292682926829268,
+            "ham_precision": 0.9464285714285714,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.2916666666666667
+          },
+          "selection_key": [
+            0.8292682926829268,
+            -0.0,
+            0.7083333333333334,
+            0.9464285714285714,
+            0.9525959367945824
+          ]
+        },
+        {
+          "model": "Logistic Regression",
+          "tfidf_overrides": {
+            "ngram_range": [
+              1,
+              3
+            ],
+            "min_df": 2
+          },
+          "classifier_overrides": {
+            "C": 3.0
+          },
+          "validation_metrics": {
+            "accuracy": 0.9774266365688488,
+            "macro_f1": 0.9560376309939663,
+            "spam_precision": 1.0,
+            "spam_recall": 0.8611111111111112,
+            "spam_f1": 0.9253731343283582,
+            "ham_precision": 0.973753280839895,
+            "ham_recall": 1.0,
+            "false_positive_rate": 0.0,
+            "false_negative_rate": 0.1388888888888889
+          },
+          "selection_key": [
+            0.9253731343283582,
+            -0.0,
+            0.8611111111111112,
+            0.973753280839895,
+            0.9774266365688488
+          ]
+        }
+      ]
+    }
+  },
+  "validation_comparison": {
+    "Multinomial Naive Bayes": {
+      "accuracy": 0.9841986455981941,
+      "macro_f1": 0.9697796575482638,
+      "spam_precision": 1.0,
+      "spam_recall": 0.9027777777777778,
+      "spam_f1": 0.948905109489051,
+      "ham_precision": 0.9814814814814815,
+      "ham_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.09722222222222222
+    },
+    "Logistic Regression": {
+      "accuracy": 0.981941309255079,
+      "macro_f1": 0.9652549019607843,
+      "spam_precision": 1.0,
+      "spam_recall": 0.8888888888888888,
+      "spam_f1": 0.9411764705882353,
+      "ham_precision": 0.978891820580475,
+      "ham_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.1111111111111111
+    }
+  },
+  "calibration": {
+    "applied": false,
+    "method": null,
+    "cv": 3,
+    "validation_brier_uncalibrated": 0.012953241216127754,
+    "validation_brier_calibrated": 0.016756117157231357,
+    "choice_rule": "apply calibration iff validation Brier score does not worsen",
+    "test_calibration": {
+      "brier_score": 0.011039119808964522,
+      "n_bins": 5,
+      "bins": [
+        {
+          "bin_low": 0.0,
+          "bin_high": 0.2,
+          "count": 375,
+          "mean_predicted_spam": 0.0015956653449869975,
+          "observed_spam_rate": 0.013333333333333334
+        },
+        {
+          "bin_low": 0.2,
+          "bin_high": 0.4,
+          "count": 1,
+          "mean_predicted_spam": 0.2632247773975464,
+          "observed_spam_rate": 0.0
+        },
+        {
+          "bin_low": 0.4,
+          "bin_high": 0.6000000000000001,
+          "count": 0,
+          "mean_predicted_spam": null,
+          "observed_spam_rate": null
+        },
+        {
+          "bin_low": 0.6000000000000001,
+          "bin_high": 0.8,
+          "count": 3,
+          "mean_predicted_spam": 0.6798660358535388,
+          "observed_spam_rate": 1.0
+        },
+        {
+          "bin_low": 0.8,
+          "bin_high": 1.0,
+          "count": 64,
+          "mean_predicted_spam": 0.9941731766614688,
+          "observed_spam_rate": 1.0
+        }
+      ]
+    },
+    "note": "Probability estimates are calibrated to historical data; they are not a guarantee for any individual email."
+  },
+  "threshold": {
+    "value": 0.11654187659201821,
+    "default_for_reference": 0.5,
+    "bounds": [
+      0.05,
+      0.95
+    ],
+    "selected_on": "validation",
+    "rule": "maximise spam F1; tie-break lower ham false-positive rate, then spam recall, then ham precision, then higher threshold",
+    "validation_metrics_at_threshold": {
+      "accuracy": 0.9932279909706546,
+      "macro_f1": 0.9873482793088676,
+      "spam_precision": 1.0,
+      "spam_recall": 0.9583333333333334,
+      "spam_f1": 0.9787234042553191,
+      "ham_precision": 0.9919786096256684,
+      "ham_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.041666666666666664
+    },
+    "note": "Lowering the threshold flags more spam but can raise false positives on genuine mail; adjustable in the UI."
+  },
+  "test": {
+    "model": "Multinomial Naive Bayes",
+    "threshold": 0.11654187659201821,
+    "metrics": {
+      "accuracy": 0.9887133182844243,
+      "macro_f1": 0.9789137988481127,
+      "spam_precision": 0.9855072463768116,
+      "spam_recall": 0.9444444444444444,
+      "spam_f1": 0.9645390070921985,
+      "ham_precision": 0.9893048128342246,
+      "ham_recall": 0.9973045822102425,
+      "false_positive_rate": 0.0026954177897574125,
+      "false_negative_rate": 0.05555555555555555
+    },
+    "classification_report": {
+      "ham": {
+        "precision": 0.9893048128342246,
+        "recall": 0.9973045822102425,
+        "f1-score": 0.9932885906040269,
+        "support": 371.0
+      },
+      "spam": {
+        "precision": 0.9855072463768116,
+        "recall": 0.9444444444444444,
+        "f1-score": 0.9645390070921985,
+        "support": 72.0
+      },
+      "accuracy": 0.9887133182844243,
+      "macro avg": {
+        "precision": 0.987406029605518,
+        "recall": 0.9708745133273435,
+        "f1-score": 0.9789137988481127,
+        "support": 443.0
+      },
+      "weighted avg": {
+        "precision": 0.9886876011300851,
+        "recall": 0.9887133182844243,
+        "f1-score": 0.9886159720648583,
+        "support": 443.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "ham",
+        "spam"
+      ],
+      "values": [
+        [
+          370,
+          1
+        ],
+        [
+          4,
+          68
+        ]
+      ]
+    }
+  },
+  "test_at_default_threshold_0_5": {
+    "model": "Multinomial Naive Bayes",
+    "threshold": 0.5,
+    "metrics": {
+      "accuracy": 0.9887133182844243,
+      "macro_f1": 0.9786676682750186,
+      "spam_precision": 1.0,
+      "spam_recall": 0.9305555555555556,
+      "spam_f1": 0.9640287769784173,
+      "ham_precision": 0.9867021276595744,
+      "ham_recall": 1.0,
+      "false_positive_rate": 0.0,
+      "false_negative_rate": 0.06944444444444445
+    },
+    "classification_report": {
+      "ham": {
+        "precision": 0.9867021276595744,
+        "recall": 1.0,
+        "f1-score": 0.9933065595716198,
+        "support": 371.0
+      },
+      "spam": {
+        "precision": 1.0,
+        "recall": 0.9305555555555556,
+        "f1-score": 0.9640287769784173,
+        "support": 72.0
+      },
+      "accuracy": 0.9887133182844243,
+      "macro avg": {
+        "precision": 0.9933510638297872,
+        "recall": 0.9652777777777778,
+        "f1-score": 0.9786676682750186,
+        "support": 443.0
+      },
+      "weighted avg": {
+        "precision": 0.988863407137025,
+        "recall": 0.9887133182844243,
+        "f1-score": 0.9885480937776907,
+        "support": 443.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "ham",
+        "spam"
+      ],
+      "values": [
+        [
+          371,
+          0
+        ],
+        [
+          5,
+          67
+        ]
+      ]
+    }
+  },
+  "preprocessing": {
+    "vectorizer": "TfidfVectorizer",
+    "shared_defaults": {
+      "lowercase": true,
+      "strip_accents": "unicode",
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 2,
+      "max_df": 0.98,
+      "sublinear_tf": true
+    },
+    "overrides": {
+      "ngram_range": [
+        1,
+        2
+      ],
+      "min_df": 3
+    },
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 3,
+    "max_df": 0.98,
+    "sublinear_tf": true,
+    "vocabulary_size": 48019,
+    "steps_fitted_on": "training partition only during comparison; train plus validation after model selection",
+    "normalization": "Unicode NFKC + whitespace collapse; lowercase + accent strip in vectorizer"
+  }
+}

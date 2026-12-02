@@ -1,0 +1,25 @@
+.venv/
+venv/
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+*.tsbuildinfo
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Raw corpus archives are copyrighted and must not be redistributed.
+# train.py / download_data.py fetch them into this folder when needed.
+data/raw/*
+!data/raw/.gitkeep
+
+# Temporary artifact/report files (the real model and reports ARE committed).
+models/*.tmp
+reports/*.tmp
+public/*.tmp
+
+# Never commit secrets or local Streamlit overrides.
+.streamlit/secrets.toml
+.env
+.env.*
